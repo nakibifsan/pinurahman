@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Pinu Rahman Photography</title>
+  <meta name="description" content="Get in touch with Pinu Rahman for exhibition inquiries, editorial assignments, print requests, or jury invitations.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/site-animations.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Editorial Header -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="index.html" class="font-display text-headline-sm text-on-surface tracking-tight whitespace-nowrap">
+          Pinu Rahman
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="index.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Home</a>
+          <a href="about.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">About</a>
+          <a href="gallery.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Gallery</a>
+          <div class="relative group">
+            <button type="button" class="inline-flex items-center gap-1 font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" aria-haspopup="true">
+              <span>Media</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 min-w-[160px]">
+              <div class="bg-surface border border-outline-variant py-gutter-sm">
+                <a href="media.html#print" class="block px-gutter-md py-gutter-sm font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low">Print</a>
+                <a href="media.html#electronic" class="block px-gutter-md py-gutter-sm font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low">Electronic</a>
+              </div>
+            </div>
+          </div>
+          <a href="achievements.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Achievements</a>
+          <a href="media.html#publications" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Publications</a>
+          <a href="contact.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface border-b border-primary pb-0.5 whitespace-nowrap" aria-current="page">Contact</a>
+        </nav>
+
+        <button id="mobile-menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center w-11 h-11 border border-outline-variant rounded-sm text-on-surface" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden lg:hidden border-t border-outline-variant bg-surface px-gutter-lg py-gutter-lg max-h-[calc(100vh-5rem)] overflow-y-auto">
+        <div class="flex flex-col gap-1">
+          <a href="index.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Home</a>
+          <a href="about.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">About</a>
+          <a href="gallery.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Gallery</a>
+          <a href="media.html#print" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Media — Print</a>
+          <a href="media.html#electronic" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Media — Electronic</a>
+          <a href="achievements.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Achievements</a>
+          <a href="media.html#publications" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Publications</a>
+          <a href="contact.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface py-2.5" aria-current="page">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <section class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 pt-gutter-xl pb-section lg:pt-section border-b border-outline-variant">
+        <div class="max-w-2xl flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant">Correspondence</span>
+          <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface">
+            Get in Touch
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            I’d love to hear what you think. For exhibition inquiries, editorial assignments, print requests, or jury invitations, please write directly.
+          </p>
+        </div>
+      </section>
+
+      <section class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 py-section lg:py-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-16 items-start">
+
+          <!-- Left Column: Direct Details -->
+          <aside class="lg:col-span-5 flex flex-col gap-gutter-xl">
+            <dl class="divide-y divide-outline-variant border-t border-b border-outline-variant">
+              <div class="py-gutter-lg flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-md uppercase tracking-widest text-on-surface-variant">Address</dt>
+                <dd data-site-address class="font-body text-body-md text-on-surface">
+                  Flat # 8/A (Dokhinayon), House #9 (Mrittika), Garden Street, Ring Road, Shamoli, Dhaka 1207, Bangladesh.
+                </dd>
+              </div>
+              <div class="py-gutter-lg flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-md uppercase tracking-widest text-on-surface-variant">Telephone &amp; WhatsApp</dt>
+                <dd class="font-body text-body-md text-on-surface tabular-nums">
+                  <a data-site-phone href="tel:+8801307458271" class="hover:text-primary transition-colors duration-state-change">+880 1307 458271</a>
+                </dd>
+              </div>
+              <div class="py-gutter-lg flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-md uppercase tracking-widest text-on-surface-variant">Email</dt>
+                <dd class="font-body text-body-md text-on-surface">
+                  <a data-site-email href="mailto:pinurahman@gmail.com" class="hover:text-primary transition-colors duration-state-change">pinurahman@gmail.com</a>
+                </dd>
+              </div>
+              <div class="py-gutter-lg flex flex-col gap-gutter-xs">
+                <dt class="font-label text-label-md uppercase tracking-widest text-on-surface-variant">Web &amp; Profiles</dt>
+                <dd class="flex flex-wrap gap-x-gutter-lg gap-y-gutter-xs font-body text-body-md text-on-surface">
+                  <a data-site-social="facebook" href="https://www.facebook.com/pinu.rahman" target="_blank" rel="noopener noreferrer" class="hover:text-primary">Facebook</a>
+                  <a data-site-social="instagram" href="https://www.instagram.com/pinu_rahman_71/" target="_blank" rel="noopener noreferrer" class="hover:text-primary">Instagram</a>
+                  <a data-site-social="twitter" href="https://twitter.com/PinuRahman71" target="_blank" rel="noopener noreferrer" class="hover:text-primary">X</a>
+                  <a href="https://bd.linkedin.com/in/pinu-rahman-4a6012182" target="_blank" rel="noopener noreferrer" class="hover:text-primary">LinkedIn</a>
+                  <a data-site-social="onex" href="https://1x.com/pinu71" target="_blank" rel="noopener noreferrer" class="hover:text-primary">1x.com</a>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+
+          <!-- Right Column: Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="flex flex-col gap-gutter-lg" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-on-surface">First Name *</span>
+                  <input type="text" name="first-name" required autocomplete="given-name" placeholder="First Name" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none">
+                  <span class="hidden text-body-sm text-error" data-error-for="first-name">Please enter your first name.</span>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Last Name *</span>
+                  <input type="text" name="last-name" required autocomplete="family-name" placeholder="Last Name" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none">
+                  <span class="hidden text-body-sm text-error" data-error-for="last-name">Please enter your last name.</span>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Email *</span>
+                  <div class="relative flex items-center">
+                    <span aria-hidden="true" class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-gutter-md pointer-events-none">mail</span>
+                    <input type="email" name="your-email" required autocomplete="email" placeholder="you@example.com" inputmode="email" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm pl-10 pr-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none">
+                  </div>
+                  <span class="hidden text-body-sm text-error" data-error-for="your-email">Please enter a valid email address.</span>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Phone No</span>
+                  <input type="tel" name="your-phone" autocomplete="tel" placeholder="+880 ..." inputmode="tel" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Subject</span>
+                <input type="text" name="your-subject" placeholder="Exhibition, print inquiry, or assignment" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Your Message *</span>
+                <textarea name="your-message" rows="5" required placeholder="Write your message here..." class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none"></textarea>
+                <span class="hidden text-body-sm text-error" data-error-for="your-message">Please write a brief message.</span>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">How did you hear about us</span>
+                <input type="text" name="feedback" placeholder="Exhibition, press article, or social media" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none">
+              </label>
+
+              <div class="pt-gutter-sm flex flex-wrap items-center gap-gutter-lg">
+                <button type="submit" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider rounded-sm transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span>Send Message</span>
+                </button>
+                <a id="mailto-fallback" href="mailto:pinurahman@gmail.com" class="hidden inline-flex items-center gap-gutter-xs font-label text-label-md uppercase tracking-wider text-on-surface border-b border-on-surface pb-0.5 hover:text-primary hover:border-primary">
+                  <span>Open in Email Client</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+              <p id="form-status" class="hidden font-body text-body-md text-primary bg-primary-container/50 border border-primary/20 px-gutter-md py-gutter-md rounded-sm" role="status"></p>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Editorial Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 py-section">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-12 border-b border-outline-variant">
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <a href="index.html" class="font-display text-headline-md text-on-surface">Pinu Rahman</a>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-xs">
+              Documentary, lifestyle, and travel photographer based in Dhaka, Bangladesh.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant mb-gutter-xs">Navigation</span>
+            <a href="index.html" class="font-body text-body-sm text-on-surface hover:text-primary">Home</a>
+            <a href="about.html" class="font-body text-body-sm text-on-surface hover:text-primary">About</a>
+            <a href="gallery.html" class="font-body text-body-sm text-on-surface hover:text-primary">Gallery</a>
+            <a href="achievements.html" class="font-body text-body-sm text-on-surface hover:text-primary">Achievements</a>
+            <a href="media.html" class="font-body text-body-sm text-on-surface hover:text-primary">Media &amp; Publications</a>
+            <a href="contact.html" class="font-body text-body-sm text-on-surface hover:text-primary">Contact</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant mb-gutter-xs">Contact</span>
+            <p data-site-address class="font-body text-body-sm text-on-surface">
+              Flat # 8/A (Dokhinayon), House #9 (Mrittika), Garden Street, Ring Road, Shamoli, Dhaka 1207, Bangladesh
+            </p>
+            <a data-site-phone href="tel:+8801307458271" class="font-body text-body-sm text-on-surface hover:text-primary tabular-nums">+880 1307 458271</a>
+            <a data-site-email href="mailto:pinurahman@gmail.com" class="font-body text-body-sm text-on-surface hover:text-primary">pinurahman@gmail.com</a>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant mb-gutter-xs">Follow</span>
+            <a data-site-social="facebook" href="https://www.facebook.com/pinu.rahman" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">Facebook</a>
+            <a data-site-social="instagram" href="https://www.instagram.com/pinu_rahman_71/" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">Instagram</a>
+            <a data-site-social="twitter" href="https://twitter.com/PinuRahman71" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">X (Twitter)</a>
+            <a href="https://bd.linkedin.com/in/pinu-rahman-4a6012182" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">LinkedIn</a>
+            <a data-site-social="onex" href="https://1x.com/pinu71" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">1x.com</a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-on-surface-variant">© Pinu Rahman. All rights reserved.</p>
+          <div class="flex items-center gap-gutter-lg">
+            <a href="admin.html" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-state-change">Studio Admin</a>
+            <span class="font-body text-body-sm text-on-surface-variant">pinurahman.com</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('form-status');
+      const mailtoFallback = document.getElementById('mailto-fallback');
+      if (!form || !status) return;
+
+      const state = window.PinuStore.loadState();
+      const targetEmail = (state.site && state.site.email) ? state.site.email : 'pinurahman@gmail.com';
+
+      function setFieldError(name, hasError) {
+        const input = form.elements[name];
+        const err = form.querySelector('[data-error-for="' + name + '"]');
+        if (input) {
+          input.classList.toggle('border-error', hasError);
+          input.classList.toggle('border-outline-variant', !hasError);
+          input.setAttribute('aria-invalid', String(hasError));
+        }
+        if (err) err.classList.toggle('hidden', !hasError);
+      }
+
+      ['first-name', 'last-name', 'your-email', 'your-message'].forEach(function (name) {
+        const input = form.elements[name];
+        if (input) {
+          input.addEventListener('input', function () {
+            setFieldError(name, false);
+          });
+        }
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const firstName = form.elements['first-name'].value.trim();
+        const lastName = form.elements['last-name'].value.trim();
+        const email = form.elements['your-email'].value.trim();
+        const phone = form.elements['your-phone'].value.trim();
+        const subject = form.elements['your-subject'].value.trim() || 'Portfolio Inquiry';
+        const message = form.elements['your-message'].value.trim();
+        const source = form.elements['feedback'].value.trim();
+
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        let valid = true;
+        if (!firstName) { setFieldError('first-name', true); valid = false; }
+        if (!lastName) { setFieldError('last-name', true); valid = false; }
+        if (!emailValid) { setFieldError('your-email', true); valid = false; }
+        if (!message) { setFieldError('your-message', true); valid = false; }
+
+        if (!valid) {
+          const firstInvalid = form.querySelector('[aria-invalid="true"]');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        const bodyLines = [
+          'Name: ' + firstName + ' ' + lastName,
+          'Email: ' + email,
+          phone ? 'Phone: ' + phone : null,
+          source ? 'Heard via: ' + source : null,
+          '',
+          message
+        ].filter(function (l) { return l !== null; }).join('\n');
+
+        const mailtoHref = 'mailto:' + encodeURIComponent(targetEmail) +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(bodyLines);
+
+        if (mailtoFallback) {
+          mailtoFallback.setAttribute('href', mailtoHref);
+          mailtoFallback.classList.remove('hidden');
+        }
+
+        status.textContent = 'Thank you, ' + firstName + '. Your inquiry is ready for ' + targetEmail + ' — use "Open in Email Client" if it does not launch automatically.';
+        status.classList.remove('hidden');
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

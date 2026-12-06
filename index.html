@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinu Rahman — Documentary &amp; Lifestyle Photographer</title>
+  <meta name="description" content="Portfolio and editorial monograph of Pinu Rahman, a Bangladeshi documentary and lifestyle photographer based in Dhaka.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/site-animations.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Editorial Header -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="index.html" class="font-display text-headline-sm text-on-surface tracking-tight whitespace-nowrap">
+          Pinu Rahman
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="index.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface border-b border-primary pb-0.5 whitespace-nowrap" aria-current="page">Home</a>
+          <a href="about.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">About</a>
+          <a href="gallery.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Gallery</a>
+          <div class="relative group">
+            <button type="button" class="inline-flex items-center gap-1 font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" aria-haspopup="true">
+              <span>Media</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 min-w-[160px]">
+              <div class="bg-surface border border-outline-variant py-gutter-sm">
+                <a href="media.html#print" class="block px-gutter-md py-gutter-sm font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low">Print</a>
+                <a href="media.html#electronic" class="block px-gutter-md py-gutter-sm font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low">Electronic</a>
+              </div>
+            </div>
+          </div>
+          <a href="achievements.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Achievements</a>
+          <a href="media.html#publications" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Publications</a>
+          <a href="contact.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Contact</a>
+        </nav>
+
+        <button id="mobile-menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center w-11 h-11 border border-outline-variant rounded-sm text-on-surface" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden lg:hidden border-t border-outline-variant bg-surface px-gutter-lg py-gutter-lg max-h-[calc(100vh-5rem)] overflow-y-auto">
+        <div class="flex flex-col gap-1">
+          <a href="index.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface py-2.5 border-b border-outline-variant/60" aria-current="page">Home</a>
+          <a href="about.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">About</a>
+          <a href="gallery.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Gallery</a>
+          <a href="media.html#print" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Media — Print</a>
+          <a href="media.html#electronic" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Media — Electronic</a>
+          <a href="achievements.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Achievements</a>
+          <a href="media.html#publications" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Publications</a>
+          <a href="contact.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Editorial Hero Section -->
+      <section class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 pt-gutter-xl pb-section lg:pt-section lg:pb-section-lg border-b border-outline-variant">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-end">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg pb-0 lg:pb-gutter-md">
+            <span id="hero-eyebrow" class="font-label text-label-md uppercase tracking-widest text-on-surface-variant">
+              Dhaka, Bangladesh · Est. 2012
+            </span>
+            <h1 id="hero-title" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+              Pinu Rahman
+            </h1>
+            <p id="hero-intro" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              “A picture is worth a thousand words.” When emotions run deeper than words can express, shutters and lenses take over—discovering the extraordinary hidden within the ordinary.
+            </p>
+            <div class="pt-gutter-sm">
+              <a href="gallery.html" class="inline-flex items-center gap-gutter-sm font-label text-label-lg uppercase tracking-wider text-on-surface border-b border-on-surface pb-gutter-xs transition-colors duration-state-change hover:text-primary hover:border-primary">
+                <span id="hero-cta">Explore the Gallery</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <figure class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <button type="button" data-hero-lightbox class="block w-full text-left overflow-hidden bg-surface-container-low rounded-sm group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-label="View hero plate in full screen">
+              <img id="hero-photo" src="https://lh3.googleusercontent.com/aida/ALJJyrCYFrkjCW7LXjMFY_YGp8puUs4lj_csIF1OdCt9BbhaX4G53PHXwXKnmQO9haMDjiBnkIcYbs9JXXAtLsgVQ0TficuiyRcO0G0dfI62UXUFSa15jvGBo0PB-hscesrmcHhWjvFfwKZ94bb7Ed-pD9SD8ugq-u4yKozY3zvIR-NhiZIIezQR-KPtSTx4d3XANQHDHEPAM-hhA4pk38ep7jNTHbYBc8Pw3WeLgN0FQUjJWpIBrBuXeUu7tA" alt="Documentary photograph by Pinu Rahman" class="w-full h-auto object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.015]">
+            </button>
+            <figcaption class="flex items-center justify-between font-body text-body-sm text-on-surface-variant pt-gutter-xs">
+              <span>Selected Portfolio Plate — Bangladesh</span>
+              <span class="tabular-nums">35mm Documentary</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Featured Photography — Asymmetric Editorial Grid -->
+      <section id="section-featured" class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 py-section lg:py-section-lg border-b border-outline-variant">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-12">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant">Selected Works</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+              Quiet Stories of Everyday Life
+            </h2>
+          </div>
+          <a href="gallery.html" class="inline-flex items-center gap-gutter-sm font-label text-label-lg uppercase tracking-wider text-on-surface border-b border-outline-variant pb-gutter-xs hover:border-primary hover:text-primary transition-colors duration-state-change self-start md:self-auto">
+            <span id="featured-all-label">View All 73 Photographs</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Asymmetric Row 1: 7 cols + 5 cols -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-start mb-12 lg:mb-16">
+          <figure class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <button type="button" data-featured-idx="0" class="block w-full text-left overflow-hidden bg-surface-container-low rounded-sm group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-label="Open Beautiful Station of Life">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrByvirWHULMtTQybFoohG1D-r0quvFbDX65ZhDOjoUvoWSFY-dY98MR8jo8A3gQuhA57go44ZEH05y1EUIArlQ3ItSD12KVUj5uEw-Udd-1u9tQmH4DuFA2Ekv7QOcwtBIAgGH7Uoela0SgkjfDlsH5BoOtiIWSGHYrtZKxL2Qq680kD03Fa_X_uBv8WpYBzDGDObXp5-qh-WSriJb3VJ3FJ4Kg7fJ4LNxEa1PoZAgb8yM" alt="Beautiful Station of Life" class="w-full h-auto transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.015]" loading="lazy">
+            </button>
+            <figcaption class="flex items-baseline justify-between gap-gutter-md pt-gutter-xs">
+              <span class="font-headline text-headline-sm text-on-surface">Beautiful Station of Life</span>
+              <a href="gallery.html?cat=Childhood" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary shrink-0">Childhood</a>
+            </figcaption>
+          </figure>
+
+          <figure class="lg:col-span-5 lg:mt-16 flex flex-col gap-gutter-sm">
+            <button type="button" data-featured-idx="1" class="block w-full text-left overflow-hidden bg-surface-container-low rounded-sm group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-label="Open Rakher Upobash at Shamibag Temple">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSq7Pyep3Y5UOw1Uzd48j5KstHB_mpxcixAp4kto_icbGWCZZkxJiqKjWaNAecUvucp1cvSr7uR2aVv0naobL44_eH2myFMwDINOHlmzfu4AM18I3ZEy9nDAjHcmO7IvisGp5sU8PsRrepMah_NMXyIaKJYcmh_qopv0qr01A4Ma0uAk4eGHoATnvMAJcCY4ryAcEnGlYY0olKFlNtFKCPu2BOCyEnBBZr1qOVt0vvB_k" alt="A Spiritual Journey: Rakher Upobash at Shamibag Temple" class="w-full h-auto transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.015]" loading="lazy">
+            </button>
+            <figcaption class="flex items-baseline justify-between gap-gutter-md pt-gutter-xs">
+              <span class="font-headline text-headline-sm text-on-surface">Rakher Upobash at Shamibag Temple</span>
+              <a href="gallery.html?cat=Religion" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary shrink-0">Religion</a>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Asymmetric Row 2: 4 cols portrait + 8 cols landscape -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-end mb-12 lg:mb-16">
+          <figure class="lg:col-span-4 flex flex-col gap-gutter-sm">
+            <button type="button" data-featured-idx="2" class="block w-full text-left overflow-hidden bg-surface-container-low rounded-sm group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-label="Open Sakrain Festival">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuApn85rIP3T2EveDnQwuiO5Rx47fvT_-VCEr1W673Ezd71-w2x2WgeEN7ua9wkRhOeHIRM3TCWWhSPmpqxWoJNeJCcg88nHRPs_WnnAG-kjE7zW4rwL8luG8ktplrYrjTXNVztbOuh7wqg5Opb3epM1sdVuVDk8ycK3WZGaKDmgDA1Ll1_o-sYWfnaoh8D_T5nO1Hx8H3m7TtYTfoEH7b9NztpcOAJeIWqWDHQ9wx_E4" alt="Sakrain festival in Old Dhaka" class="w-full h-auto transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.015]" loading="lazy">
+            </button>
+            <figcaption class="flex items-baseline justify-between gap-gutter-md pt-gutter-xs">
+              <span class="font-headline text-headline-sm text-on-surface">Sakrain Festival</span>
+              <a href="gallery.html?cat=Festival" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary shrink-0">Festival</a>
+            </figcaption>
+          </figure>
+
+          <figure class="lg:col-span-8 flex flex-col gap-gutter-sm">
+            <button type="button" data-featured-idx="3" class="block w-full text-left overflow-hidden bg-surface-container-low rounded-sm group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-label="Open Fishermen Casting a Kaleidoscope Net">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJNhmOGmasw5ed1i9V0YYmNJFa8lF400Lc277gnmr80oj1jR8rxW7Kioge-nw9ss6o_sxIbi7y1NCcuPGsH_-oN40H2ZsJW3mB9VDMqjMr-GScDHypjJeyL9_6U90WYVpjhNvKOMgHDMpxKpucVE9A2iR3AsJ8rDf7N3NEehBPHyMLkbBmYPn5GFSyO46oKzRVJf8977ywUJlq3LyhrDRkC75wGdRLF0pvTcr0RYoWGk0" alt="Fishermen Casting a Kaleidoscope Net: Harmony Between Tradition and Nature" class="w-full h-auto transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.015]" loading="lazy">
+            </button>
+            <figcaption class="flex items-baseline justify-between gap-gutter-md pt-gutter-xs">
+              <span class="font-headline text-headline-sm text-on-surface">Fishermen Casting a Kaleidoscope Net</span>
+              <a href="gallery.html?cat=Aerial" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary shrink-0">Aerial</a>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Asymmetric Row 3: 6 cols + 6 cols offset -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-start">
+          <figure class="lg:col-span-6 flex flex-col gap-gutter-sm">
+            <button type="button" data-featured-idx="4" class="block w-full text-left overflow-hidden bg-surface-container-low rounded-sm group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-label="Open Lost Childhood">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDV3RjQdE8CndZ6nVkO1mix9ut6fmWSc0Wc0YHWgvxxuYfFYAZffcajYz9EXdSti4kfV7YS8Yo64iPbfW5NuloI5YzTKxgIPQ22ArZnMUrTISDk8gdCpe_Fcdu-g6zj6AEKKvottDFnBOa0F-sHjBqRv774xf94ApR4XMuayNjvWroZofacwSvrioK-TJr9U-r5YCdK61WYH_Ex6nRWqxNp3IssY_yOSwl16e2ZKkHdhfc" alt="Lost Childhood — Prix de la Photographie Paris winning series" class="w-full h-auto transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.015]" loading="lazy">
+            </button>
+            <figcaption class="flex items-baseline justify-between gap-gutter-md pt-gutter-xs">
+              <span class="font-headline text-headline-sm text-on-surface">Lost Childhood</span>
+              <a href="gallery.html?cat=Childhood" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary shrink-0">Childhood</a>
+            </figcaption>
+          </figure>
+
+          <figure class="lg:col-span-6 lg:mt-12 flex flex-col gap-gutter-sm">
+            <button type="button" data-featured-idx="5" class="block w-full text-left overflow-hidden bg-surface-container-low rounded-sm group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" aria-label="Open A Sea of Knowledge Under the Open Sky">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAo4IvJk1brXfg6KPmGmK9_9b2_SW53nwoaAwoQoagD_GQZP0eTyZkVOgw_3r3lkjcUOFJuyh1l2HR2Xd9X_qPiX7hOn-SlUKykk3MDrpk4rD1t1R3YKtb1kyOgEY5wAIiGeAXwoTqMuDDzuZlG-R6GS2jUKw4yTx2HleVWdTqMnBq-10QQIU29ibRL5UG7DZvYehgxUzbVCQhh1nX_DWovzD4SQlSAmhuvQ5MKXW-VWWQ" alt="A sea of Knowledge Under the Open Sky" class="w-full h-auto transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.015]" loading="lazy">
+            </button>
+            <figcaption class="flex items-baseline justify-between gap-gutter-md pt-gutter-xs">
+              <span class="font-headline text-headline-sm text-on-surface">A Sea of Knowledge Under the Open Sky</span>
+              <a href="gallery.html?cat=Travel" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary shrink-0">Travel</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- About Preview -->
+      <section id="section-about" class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 py-section lg:py-section-lg border-b border-outline-variant">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-16 items-center">
+          <div class="lg:col-span-5">
+            <div class="overflow-hidden bg-surface-container-low rounded-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDlqOWPTy1nWlBQBKjM9t-5Ro7i9jBNDaXfHJee_dH-87-13qIiqvBMnvFUhRaKNlxwb2yD9HHZNuYlvX8wn6_aVg-fMPfsv-7E-CZKdd5_vDzpEnXKxnyDqsX6ruFuMVBBY72X56GxKSia0aSq0ItX0MgiXdapOwtGjxxwmydU_ZvaZqLkaTyurXBKjSZ7YZsbxiKdjc-O8PlpejHf6bJ7-HnpeNYf6l50Ede25pMcWZs" alt="Fog, fields, and a man of years — Lifestyle photography by Pinu Rahman" class="w-full h-auto" loading="lazy">
+            </div>
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg max-w-prose">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant">Biography</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+              Between Corporate Discipline and Visual Storytelling
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Growing up in Pirojpur in the Barisal division and now based in Dhaka, Pinu Rahman began his photography journey in 2012. Alongside his role as Assistant General Manager at Rupali Bank PLC, his lifestyle and travel photography captures the quiet dignity of urban passages and rural simplicity across Bangladesh.
+            </p>
+            <div class="pt-gutter-sm">
+              <a href="about.html" class="inline-flex items-center gap-gutter-sm font-label text-label-lg uppercase tracking-wider text-on-surface border-b border-on-surface pb-gutter-xs hover:text-primary hover:border-primary transition-colors duration-state-change">
+                <span>Read Full Biography</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recognition Preview (Editorial Index) -->
+      <section id="section-recognition" class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 py-section lg:py-section-lg border-b border-outline-variant">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant">Selected Honours</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+              International Recognition
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              Honoured across juried salons, international photography awards, and museum exhibitions from 2013 to 2025.
+            </p>
+            <div class="pt-gutter-sm">
+              <a href="achievements.html" class="inline-flex items-center gap-gutter-sm font-label text-label-lg uppercase tracking-wider text-on-surface border-b border-on-surface pb-gutter-xs hover:text-primary hover:border-primary transition-colors duration-state-change">
+                <span>Complete Archive (2013–2025)</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div id="home-awards-list" class="lg:col-span-8 divide-y divide-outline-variant border-t border-b border-outline-variant">
+            <!-- Populated by JS from PinuStore -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Media & Publications Preview -->
+      <section id="section-media" class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 py-section lg:py-section-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-12">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant">Press &amp; Archive</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+              Media &amp; Publications
+            </h2>
+          </div>
+          <a href="media.html" class="inline-flex items-center gap-gutter-sm font-label text-label-lg uppercase tracking-wider text-on-surface border-b border-outline-variant pb-gutter-xs hover:border-primary hover:text-primary transition-colors duration-state-change self-start md:self-auto">
+            <span>Open Press Archive</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+          <article class="flex flex-col gap-gutter-md border-t border-outline-variant pt-gutter-lg">
+            <a href="media.html#publications" class="block overflow-hidden bg-surface-container-low rounded-sm aspect-[4/3]">
+              <img src="assets/times-uk-feature.png" alt="The Times UK feature" class="w-full h-full object-cover object-top transition-transform duration-image-hover ease-image-hover hover:scale-[1.015]" loading="lazy">
+            </a>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Publication · UK</span>
+              <h3 class="font-headline text-headline-sm text-on-surface">The Times</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">International print feature showcasing Pinu Rahman's documentary work.</p>
+            </div>
+          </article>
+
+          <article class="flex flex-col gap-gutter-md border-t border-outline-variant pt-gutter-lg">
+            <a href="media.html#print" class="block overflow-hidden bg-surface-container-low rounded-sm aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBubwwHykQbbX9HYcuJb4ihrpMgvyn7jb8e6MoXAuiv-_H8HSWuZ6DU6KIL9mefVeowinqwu8_45NsnAS-u2UM4zseyHvIdjoCUvtFd2cLrxlKUJy95lmKn6ZuwvxujiO5VrfX8VPKI9SLlmxRcKq7fcJ5rGmKQpYN1z4WbBAIUHlhLxBuzJg_2Wzh_W84sXuNvE3_DtNfDH3UnEPsKnietMQeTvBGk3u8HjRYwrRxsLBs4_tUyPQ" alt="The Business Standard feature on Lost Childhood winning PX3 Paris" class="w-full h-full object-cover object-top transition-transform duration-image-hover ease-image-hover hover:scale-[1.015]" loading="lazy">
+            </a>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Print Press · Bangladesh</span>
+              <h3 class="font-headline text-headline-sm text-on-surface">The Business Standard</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Coverage of “Lost Childhood” winning at Prix de la Photographie (PX3), Paris.</p>
+            </div>
+          </article>
+
+          <article class="flex flex-col gap-gutter-md border-t border-outline-variant pt-gutter-lg">
+            <a href="media.html#electronic" class="block overflow-hidden bg-surface-container-low rounded-sm aspect-[4/3]">
+              <img src="assets/ranga-shokal-interview.png" alt="Pinu Rahman Interview on Ranga Shokal, Maasranga Television" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover hover:scale-[1.015]" loading="lazy">
+            </a>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Electronic · Maasranga TV</span>
+              <h3 class="font-headline text-headline-sm text-on-surface">Ranga Shokal Interview</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Broadcast conversation on photography, visual storytelling, and international awards.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Editorial Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 py-section">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-12 border-b border-outline-variant">
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <a href="index.html" class="font-display text-headline-md text-on-surface">Pinu Rahman</a>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-xs">
+              Documentary, lifestyle, and travel photographer based in Dhaka, Bangladesh.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant mb-gutter-xs">Navigation</span>
+            <a href="index.html" class="font-body text-body-sm text-on-surface hover:text-primary">Home</a>
+            <a href="about.html" class="font-body text-body-sm text-on-surface hover:text-primary">About</a>
+            <a href="gallery.html" class="font-body text-body-sm text-on-surface hover:text-primary">Gallery</a>
+            <a href="achievements.html" class="font-body text-body-sm text-on-surface hover:text-primary">Achievements</a>
+            <a href="media.html" class="font-body text-body-sm text-on-surface hover:text-primary">Media &amp; Publications</a>
+            <a href="contact.html" class="font-body text-body-sm text-on-surface hover:text-primary">Contact</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant mb-gutter-xs">Contact</span>
+            <p data-site-address class="font-body text-body-sm text-on-surface">
+              Flat # 8/A (Dokhinayon), House #9 (Mrittika), Garden Street, Ring Road, Shamoli, Dhaka 1207, Bangladesh
+            </p>
+            <a data-site-phone href="tel:+8801307458271" class="font-body text-body-sm text-on-surface hover:text-primary tabular-nums">+880 1307 458271</a>
+            <a data-site-email href="mailto:pinurahman@gmail.com" class="font-body text-body-sm text-on-surface hover:text-primary">pinurahman@gmail.com</a>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant mb-gutter-xs">Follow</span>
+            <a data-site-social="facebook" href="https://www.facebook.com/pinu.rahman" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">Facebook</a>
+            <a data-site-social="instagram" href="https://www.instagram.com/pinu_rahman_71/" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">Instagram</a>
+            <a data-site-social="twitter" href="https://twitter.com/PinuRahman71" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">X (Twitter)</a>
+            <a href="https://bd.linkedin.com/in/pinu-rahman-4a6012182" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">LinkedIn</a>
+            <a data-site-social="onex" href="https://1x.com/pinu71" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">1x.com</a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-on-surface-variant">© Pinu Rahman. All rights reserved.</p>
+          <div class="flex items-center gap-gutter-lg">
+            <a href="admin.html" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-state-change">Studio Admin</a>
+            <span class="font-body text-body-sm text-on-surface-variant">pinurahman.com</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Full-Screen Lightbox Viewer -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="hidden fixed inset-0 z-50 bg-viewer-surface text-on-viewer-surface flex flex-col justify-between">
+    <div class="flex items-center justify-between px-gutter-lg md:px-12 h-20 border-b border-white/10">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <span id="lightbox-counter" class="font-label text-label-md tabular-nums text-viewer-muted shrink-0">01 / 07</span>
+        <span class="text-white/20" aria-hidden="true">|</span>
+        <span id="lightbox-category" class="font-label text-label-md uppercase tracking-widest text-viewer-muted truncate"></span>
+      </div>
+      <button id="lightbox-close" type="button" class="inline-flex items-center justify-center w-11 h-11 rounded-sm text-on-viewer-surface hover:bg-white/10 transition-colors duration-state-change" aria-label="Close lightbox">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div data-lightbox-backdrop class="relative flex-1 flex items-center justify-center px-gutter-md md:px-20 py-gutter-lg overflow-hidden">
+      <button id="lightbox-prev" type="button" class="hidden md:inline-flex absolute left-6 items-center justify-center w-12 h-12 rounded-sm text-on-viewer-surface hover:bg-white/10 transition-colors duration-state-change" aria-label="Previous photograph">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+      </button>
+
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] max-w-full w-auto h-auto object-contain select-none">
+
+      <button id="lightbox-next" type="button" class="hidden md:inline-flex absolute right-6 items-center justify-center w-12 h-12 rounded-sm text-on-viewer-surface hover:bg-white/10 transition-colors duration-state-change" aria-label="Next photograph">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_forward</span>
+      </button>
+    </div>
+
+    <div class="px-gutter-lg md:px-12 py-gutter-lg border-t border-white/10 flex items-center justify-between gap-gutter-md">
+      <p id="lightbox-title" class="font-headline text-headline-sm text-on-viewer-surface truncate"></p>
+      <div class="flex md:hidden items-center gap-gutter-sm shrink-0">
+        <button id="lightbox-prev-mobile" type="button" class="inline-flex items-center justify-center w-11 h-11 border border-white/20 rounded-sm text-on-viewer-surface" aria-label="Previous photograph">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </button>
+        <button id="lightbox-next-mobile" type="button" class="inline-flex items-center justify-center w-11 h-11 border border-white/20 rounded-sm text-on-viewer-surface" aria-label="Next photograph">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const state = window.PinuStore.loadState();
+      const hero = state.hero || {};
+
+      document.getElementById('hero-eyebrow').textContent = hero.eyebrow || '';
+      document.getElementById('hero-title').textContent = hero.title || '';
+      document.getElementById('hero-intro').textContent = hero.intro || '';
+      document.getElementById('hero-cta').textContent = hero.cta || 'Explore the Gallery';
+      if (hero.photo) document.getElementById('hero-photo').src = hero.photo;
+
+      document.getElementById('section-featured').classList.toggle('hidden', hero.showFeatured === false);
+      document.getElementById('section-about').classList.toggle('hidden', hero.showAbout === false);
+      document.getElementById('section-recognition').classList.toggle('hidden', hero.showRecognition === false);
+      document.getElementById('section-media').classList.toggle('hidden', hero.showMedia === false);
+
+      const visibleCount = (state.gallery || []).filter((p) => p.visible !== false).length;
+      document.getElementById('featured-all-label').textContent = 'View All ' + visibleCount + ' Photographs';
+
+      // Render top 6 awards from CMS state
+      const awardsList = document.getElementById('home-awards-list');
+      const topAwards = (state.awards || []).slice(0, 6);
+      awardsList.innerHTML = '';
+      topAwards.forEach(function (a) {
+        const row = document.createElement('div');
+        row.className = 'py-gutter-md grid grid-cols-12 gap-gutter-md items-baseline';
+        row.innerHTML =
+          '<span class="col-span-3 sm:col-span-2 font-label text-label-md tabular-nums text-primary"></span>' +
+          '<span class="col-span-9 sm:col-span-7 font-body text-body-md text-on-surface"></span>' +
+          '<span class="col-span-9 col-start-4 sm:col-span-3 sm:col-start-auto font-body text-body-sm text-on-surface-variant sm:text-right"></span>';
+        row.children[0].textContent = a.year;
+        row.children[1].textContent = a.title;
+        row.children[2].textContent = a.country;
+        awardsList.appendChild(row);
+      });
+
+      // Lightbox on hero & featured plates
+      const featuredItems = [
+        {
+          title: 'Selected Portfolio Plate — Bangladesh',
+          cat: '35mm Documentary',
+          src: hero.photo || document.getElementById('hero-photo').src
+        },
+        {
+          title: 'Beautiful Station of Life',
+          cat: 'Childhood',
+          src: 'https://lh3.googleusercontent.com/aida/ALJJyrByvirWHULMtTQybFoohG1D-r0quvFbDX65ZhDOjoUvoWSFY-dY98MR8jo8A3gQuhA57go44ZEH05y1EUIArlQ3ItSD12KVUj5uEw-Udd-1u9tQmH4DuFA2Ekv7QOcwtBIAgGH7Uoela0SgkjfDlsH5BoOtiIWSGHYrtZKxL2Qq680kD03Fa_X_uBv8WpYBzDGDObXp5-qh-WSriJb3VJ3FJ4Kg7fJ4LNxEa1PoZAgb8yM'
+        },
+        {
+          title: 'Rakher Upobash at Shamibag Temple',
+          cat: 'Religion',
+          src: 'https://lh3.googleusercontent.com/aida/ALJJyrDSq7Pyep3Y5UOw1Uzd48j5KstHB_mpxcixAp4kto_icbGWCZZkxJiqKjWaNAecUvucp1cvSr7uR2aVv0naobL44_eH2myFMwDINOHlmzfu4AM18I3ZEy9nDAjHcmO7IvisGp5sU8PsRrepMah_NMXyIaKJYcmh_qopv0qr01A4Ma0uAk4eGHoATnvMAJcCY4ryAcEnGlYY0olKFlNtFKCPu2BOCyEnBBZr1qOVt0vvB_k'
+        },
+        {
+          title: 'Sakrain Festival',
+          cat: 'Festival',
+          src: 'https://lh3.googleusercontent.com/aida/ALJJyrDuApn85rIP3T2EveDnQwuiO5Rx47fvT_-VCEr1W673Ezd71-w2x2WgeEN7ua9wkRhOeHIRM3TCWWhSPmpqxWoJNeJCcg88nHRPs_WnnAG-kjE7zW4rwL8luG8ktplrYrjTXNVztbOuh7wqg5Opb3epM1sdVuVDk8ycK3WZGaKDmgDA1Ll1_o-sYWfnaoh8D_T5nO1Hx8H3m7TtYTfoEH7b9NztpcOAJeIWqWDHQ9wx_E4'
+        },
+        {
+          title: 'Fishermen Casting a Kaleidoscope Net',
+          cat: 'Aerial',
+          src: 'https://lh3.googleusercontent.com/aida/ALJJyrCJNhmOGmasw5ed1i9V0YYmNJFa8lF400Lc277gnmr80oj1jR8rxW7Kioge-nw9ss6o_sxIbi7y1NCcuPGsH_-oN40H2ZsJW3mB9VDMqjMr-GScDHypjJeyL9_6U90WYVpjhNvKOMgHDMpxKpucVE9A2iR3AsJ8rDf7N3NEehBPHyMLkbBmYPn5GFSyO46oKzRVJf8977ywUJlq3LyhrDRkC75wGdRLF0pvTcr0RYoWGk0'
+        },
+        {
+          title: 'Lost Childhood',
+          cat: 'Childhood',
+          src: 'https://lh3.googleusercontent.com/aida/ALJJyrDV3RjQdE8CndZ6nVkO1mix9ut6fmWSc0Wc0YHWgvxxuYfFYAZffcajYz9EXdSti4kfV7YS8Yo64iPbfW5NuloI5YzTKxgIPQ22ArZnMUrTISDk8gdCpe_Fcdu-g6zj6AEKKvottDFnBOa0F-sHjBqRv774xf94ApR4XMuayNjvWroZofacwSvrioK-TJr9U-r5YCdK61WYH_Ex6nRWqxNp3IssY_yOSwl16e2ZKkHdhfc'
+        },
+        {
+          title: 'A Sea of Knowledge Under the Open Sky',
+          cat: 'Travel',
+          src: 'https://lh3.googleusercontent.com/aida/ALJJyrAo4IvJk1brXfg6KPmGmK9_9b2_SW53nwoaAwoQoagD_GQZP0eTyZkVOgw_3r3lkjcUOFJuyh1l2HR2Xd9X_qPiX7hOn-SlUKykk3MDrpk4rD1t1R3YKtb1kyOgEY5wAIiGeAXwoTqMuDDzuZlG-R6GS2jUKw4yTx2HleVWdTqMnBq-10QQIU29ibRL5UG7DZvYehgxUzbVCQhh1nX_DWovzD4SQlSAmhuvQ5MKXW-VWWQ'
+        }
+      ];
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const heroBtn = document.querySelector('[data-hero-lightbox]');
+        if (heroBtn) {
+          heroBtn.addEventListener('click', function () {
+            if (window.PinuUI && window.PinuUI.lightbox) {
+              window.PinuUI.lightbox.open(featuredItems, 0);
+            }
+          });
+        }
+        document.querySelectorAll('[data-featured-idx]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = Number(btn.getAttribute('data-featured-idx')) + 1;
+            if (window.PinuUI && window.PinuUI.lightbox) {
+              window.PinuUI.lightbox.open(featuredItems, idx);
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

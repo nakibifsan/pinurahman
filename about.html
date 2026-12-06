@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Pinu Rahman Photography</title>
+  <meta name="description" content="Biography of Pinu Rahman, a self-taught Bangladeshi documentary and lifestyle photographer based in Dhaka.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/site-animations.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Editorial Header -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="index.html" class="font-display text-headline-sm text-on-surface tracking-tight whitespace-nowrap">
+          Pinu Rahman
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="index.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Home</a>
+          <a href="about.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface border-b border-primary pb-0.5 whitespace-nowrap" aria-current="page">About</a>
+          <a href="gallery.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Gallery</a>
+          <div class="relative group">
+            <button type="button" class="inline-flex items-center gap-1 font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" aria-haspopup="true">
+              <span>Media</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 min-w-[160px]">
+              <div class="bg-surface border border-outline-variant py-gutter-sm">
+                <a href="media.html#print" class="block px-gutter-md py-gutter-sm font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low">Print</a>
+                <a href="media.html#electronic" class="block px-gutter-md py-gutter-sm font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low">Electronic</a>
+              </div>
+            </div>
+          </div>
+          <a href="achievements.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Achievements</a>
+          <a href="media.html#publications" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Publications</a>
+          <a href="contact.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Contact</a>
+        </nav>
+
+        <button id="mobile-menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center w-11 h-11 border border-outline-variant rounded-sm text-on-surface" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden lg:hidden border-t border-outline-variant bg-surface px-gutter-lg py-gutter-lg max-h-[calc(100vh-5rem)] overflow-y-auto">
+        <div class="flex flex-col gap-1">
+          <a href="index.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Home</a>
+          <a href="about.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface py-2.5 border-b border-outline-variant/60" aria-current="page">About</a>
+          <a href="gallery.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Gallery</a>
+          <a href="media.html#print" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Media — Print</a>
+          <a href="media.html#electronic" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Media — Electronic</a>
+          <a href="achievements.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Achievements</a>
+          <a href="media.html#publications" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Publications</a>
+          <a href="contact.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Magazine Profile Header -->
+      <section class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 pt-gutter-xl pb-section lg:pt-section border-b border-outline-variant">
+        <div class="max-w-4xl flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant">Profile · Dhaka, Bangladesh</span>
+          <h1 id="about-headline" class="font-display text-display-md-mobile lg:text-display-md text-on-surface text-balance">
+            “A picture is worth a thousand words”
+          </h1>
+          <p id="about-deck" class="font-headline italic text-headline-sm text-on-surface-variant text-pretty">
+            But what happens when there are thousands of stories waiting to be told? When emotions run deeper than words can express, the camera becomes the voice.
+          </p>
+        </div>
+      </section>
+
+      <!-- Editorial Biography Body -->
+      <section class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 py-section lg:py-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-16 items-start">
+
+          <!-- Left Column: Visual Plate & Factual Dossier -->
+          <aside class="lg:col-span-5 flex flex-col gap-gutter-xl">
+            <figure class="flex flex-col gap-gutter-sm">
+              <div class="overflow-hidden bg-surface-container-low rounded-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBN6ljWfzigebKIS80CdIIejVd26G-wfysnYaxTRlQFiprxsFBzvDc9QHKe3ztKAp3SsH0VeELQoG114N9qZmT3z8OmLhMP1XCqQxpOmI9aWA3-0weHLHt8dgXthj30pELFBpCaOjb0aBfIaINZxRKzSz9maAuYtM4isdoxOu6YmpHr7GJvXjCh4bJZX5AIaqc0NZSBG9Jv8lcpqgIRENfeFyQ87TbpjxdA0GdGQRpn_mY" alt="Life's Serene Moment — Documentary photography by Pinu Rahman" class="w-full h-auto">
+              </div>
+              <figcaption class="font-body text-body-sm text-on-surface-variant">
+                Life’s Serene Moment — Lifestyle &amp; Documentary Series, Bangladesh.
+              </figcaption>
+            </figure>
+
+            <div class="border-t border-outline-variant pt-gutter-lg flex flex-col gap-gutter-md">
+              <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant">At a Glance</span>
+              <dl class="divide-y divide-outline-variant border-b border-outline-variant">
+                <div class="py-gutter-md flex flex-col gap-1">
+                  <dt class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Origin &amp; Base</dt>
+                  <dd id="bio-origin" class="font-body text-body-md text-on-surface">Grew up in Pirojpur (Barisal division); based in Dhaka, Bangladesh</dd>
+                </div>
+                <div class="py-gutter-md flex flex-col gap-1">
+                  <dt class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Photography Journey</dt>
+                  <dd class="font-body text-body-md text-on-surface tabular-nums">Active since 2012 · Lifestyle &amp; Travel</dd>
+                </div>
+                <div class="py-gutter-md flex flex-col gap-1">
+                  <dt class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Education</dt>
+                  <dd id="bio-education" class="font-body text-body-md text-on-surface">BSc &amp; MSc in Botany, University of Dhaka · MBA, University of Khulna</dd>
+                </div>
+                <div class="py-gutter-md flex flex-col gap-1">
+                  <dt class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Profession</dt>
+                  <dd id="bio-profession" class="font-body text-body-md text-on-surface">Assistant General Manager, Rupali Bank PLC</dd>
+                </div>
+                <div class="py-gutter-md flex flex-col gap-1">
+                  <dt class="font-label text-label-md uppercase tracking-wider text-on-surface-variant">Memberships</dt>
+                  <dd id="bio-memberships" class="font-body text-body-md text-on-surface">Life Member, Bangladesh Photographic Society &amp; Khulna Photographic Society</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+
+          <!-- Right Column: Long-Form Editorial Biography -->
+          <article class="lg:col-span-7 max-w-prose flex flex-col gap-gutter-lg">
+            <p class="font-body text-body-lg text-on-surface text-pretty">
+              For me, shutters and lenses take over where words fall short.
+            </p>
+
+            <h2 class="font-headline text-headline-md text-on-surface pt-gutter-sm">
+              Hello, I am Pinu Rahman.
+            </h2>
+
+            <div id="about-body-paragraphs" class="flex flex-col gap-gutter-lg">
+              <!-- Populated from PinuStore -->
+            </div>
+
+            <div class="pt-gutter-xl mt-gutter-md border-t border-outline-variant flex flex-wrap items-center gap-gutter-xl">
+              <a href="gallery.html" class="inline-flex items-center gap-gutter-sm font-label text-label-lg uppercase tracking-wider text-on-surface border-b border-on-surface pb-gutter-xs hover:text-primary hover:border-primary transition-colors duration-state-change">
+                <span>Explore the Gallery</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="achievements.html" class="inline-flex items-center gap-gutter-sm font-label text-label-lg uppercase tracking-wider text-on-surface-variant border-b border-outline-variant pb-gutter-xs hover:text-on-surface hover:border-on-surface transition-colors duration-state-change">
+                <span>View Awards &amp; Exhibitions</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Editorial Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 py-section">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-12 border-b border-outline-variant">
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <a href="index.html" class="font-display text-headline-md text-on-surface">Pinu Rahman</a>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-xs">
+              Documentary, lifestyle, and travel photographer based in Dhaka, Bangladesh.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant mb-gutter-xs">Navigation</span>
+            <a href="index.html" class="font-body text-body-sm text-on-surface hover:text-primary">Home</a>
+            <a href="about.html" class="font-body text-body-sm text-on-surface hover:text-primary">About</a>
+            <a href="gallery.html" class="font-body text-body-sm text-on-surface hover:text-primary">Gallery</a>
+            <a href="achievements.html" class="font-body text-body-sm text-on-surface hover:text-primary">Achievements</a>
+            <a href="media.html" class="font-body text-body-sm text-on-surface hover:text-primary">Media &amp; Publications</a>
+            <a href="contact.html" class="font-body text-body-sm text-on-surface hover:text-primary">Contact</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant mb-gutter-xs">Contact</span>
+            <p data-site-address class="font-body text-body-sm text-on-surface">
+              Flat # 8/A (Dokhinayon), House #9 (Mrittika), Garden Street, Ring Road, Shamoli, Dhaka 1207, Bangladesh
+            </p>
+            <a data-site-phone href="tel:+8801307458271" class="font-body text-body-sm text-on-surface hover:text-primary tabular-nums">+880 1307 458271</a>
+            <a data-site-email href="mailto:pinurahman@gmail.com" class="font-body text-body-sm text-on-surface hover:text-primary">pinurahman@gmail.com</a>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant mb-gutter-xs">Follow</span>
+            <a data-site-social="facebook" href="https://www.facebook.com/pinu.rahman" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">Facebook</a>
+            <a data-site-social="instagram" href="https://www.instagram.com/pinu_rahman_71/" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">Instagram</a>
+            <a data-site-social="twitter" href="https://twitter.com/PinuRahman71" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">X (Twitter)</a>
+            <a href="https://bd.linkedin.com/in/pinu-rahman-4a6012182" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">LinkedIn</a>
+            <a data-site-social="onex" href="https://1x.com/pinu71" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">1x.com</a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-on-surface-variant">© Pinu Rahman. All rights reserved.</p>
+          <div class="flex items-center gap-gutter-lg">
+            <a href="admin.html" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-state-change">Studio Admin</a>
+            <span class="font-body text-body-sm text-on-surface-variant">pinurahman.com</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const state = window.PinuStore.loadState();
+      const about = state.about || {};
+
+      if (about.headline) document.getElementById('about-headline').textContent = about.headline;
+      if (about.deck) document.getElementById('about-deck').textContent = about.deck;
+      if (about.origin) document.getElementById('bio-origin').textContent = about.origin;
+      if (about.education) document.getElementById('bio-education').textContent = about.education;
+      if (about.profession) document.getElementById('bio-profession').textContent = about.profession;
+      if (about.memberships) document.getElementById('bio-memberships').textContent = about.memberships;
+
+      const bodyContainer = document.getElementById('about-body-paragraphs');
+      const paras = (about.body || '').split(/\n\s*\n/).filter(Boolean);
+      bodyContainer.innerHTML = '';
+
+      paras.forEach(function (text, idx) {
+        const p = document.createElement('p');
+        p.className = 'font-body text-body-lg text-on-surface text-pretty';
+        p.textContent = text.trim();
+        bodyContainer.appendChild(p);
+
+        // Insert editorial pull-quote after the second paragraph
+        if (idx === 1 && about.quote) {
+          const bq = document.createElement('blockquote');
+          bq.className = 'border-l-2 border-primary pl-gutter-lg py-gutter-sm my-gutter-sm';
+          const qp = document.createElement('p');
+          qp.className = 'font-headline italic text-headline-sm text-on-surface text-pretty';
+          qp.textContent = about.quote;
+          bq.appendChild(qp);
+          bodyContainer.appendChild(bq);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

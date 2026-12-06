@@ -1,0 +1,821 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Admin — Pinu Rahman Photography</title>
+  <meta name="description" content="Live editorial content management studio for Pinu Rahman Photography.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Studio Admin Header (Contextual Task-Flow Shell) -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 h-20 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <a href="index.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span class="hidden sm:inline">Live Site</span>
+          </a>
+          <span class="text-outline-variant" aria-hidden="true">/</span>
+          <span class="font-display text-headline-sm text-on-surface truncate">Studio Admin</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span id="save-status" class="hidden md:inline font-label text-label-md text-on-surface-variant tabular-nums">
+            Synced locally
+          </span>
+          <button id="btn-reset" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm bg-transparent text-on-surface border border-outline-variant font-label text-label-md uppercase tracking-wider rounded-sm transition-colors duration-state-change hover:border-on-surface whitespace-nowrap">
+            <span data-design-text-token="label-md">Reset</span>
+          </button>
+          <button id="btn-save-all" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-primary text-on-primary font-label text-label-md uppercase tracking-wider rounded-sm transition-colors duration-state-change hover:bg-on-primary-container whitespace-nowrap">
+            <span data-design-text-token="label-md">Save &amp; Publish</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg md:px-12 lg:px-16 py-gutter-xl lg:py-section">
+
+      <!-- Page Intro -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant">pinurahman.com · Content Studio</span>
+          <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface" data-design-text-token="display-md">
+            Live Portfolio Control
+          </h1>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <button id="btn-view-json" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase tracking-wider text-on-surface-variant border-b border-outline-variant pb-0.5 hover:text-on-surface hover:border-on-surface transition-colors duration-state-change">
+            <span>Inspect Live JSON</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Tabs (Component Kit: tabs-horizontal) -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div id="admin-tablist" role="tablist" aria-label="Portfolio sections" class="flex flex-nowrap sm:flex-wrap items-center gap-x-gutter-lg lg:gap-x-gutter-xl gap-y-gutter-sm border-b border-outline-variant mb-gutter-xl overflow-x-auto">
+          <button type="button" role="tab" id="tab-home" aria-selected="true" aria-controls="panel-home" tabindex="0" class="pb-gutter-md border-b-2 border-primary text-on-surface font-label text-label-lg uppercase tracking-wider whitespace-nowrap">
+            <span data-design-text-token="label-lg">Homepage</span>
+          </button>
+          <button type="button" role="tab" id="tab-gallery" aria-selected="false" aria-controls="panel-gallery" tabindex="-1" class="pb-gutter-md border-b-2 border-transparent text-on-surface-variant font-label text-label-lg uppercase tracking-wider hover:text-on-surface whitespace-nowrap">
+            <span data-design-text-token="label-lg">Gallery</span>
+          </button>
+          <button type="button" role="tab" id="tab-about" aria-selected="false" aria-controls="panel-about" tabindex="-1" class="pb-gutter-md border-b-2 border-transparent text-on-surface-variant font-label text-label-lg uppercase tracking-wider hover:text-on-surface whitespace-nowrap">
+            <span data-design-text-token="label-lg">About</span>
+          </button>
+          <button type="button" role="tab" id="tab-achievements" aria-selected="false" aria-controls="panel-achievements" tabindex="-1" class="pb-gutter-md border-b-2 border-transparent text-on-surface-variant font-label text-label-lg uppercase tracking-wider hover:text-on-surface whitespace-nowrap">
+            <span data-design-text-token="label-lg">Achievements</span>
+          </button>
+          <button type="button" role="tab" id="tab-media" aria-selected="false" aria-controls="panel-media" tabindex="-1" class="pb-gutter-md border-b-2 border-transparent text-on-surface-variant font-label text-label-lg uppercase tracking-wider hover:text-on-surface whitespace-nowrap">
+            <span data-design-text-token="label-lg">Media &amp; Press</span>
+          </button>
+          <button type="button" role="tab" id="tab-contact" aria-selected="false" aria-controls="panel-contact" tabindex="-1" class="pb-gutter-md border-b-2 border-transparent text-on-surface-variant font-label text-label-lg uppercase tracking-wider hover:text-on-surface whitespace-nowrap">
+            <span data-design-text-token="label-lg">Contact &amp; Site</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: HOMEPAGE & HERO -->
+        <section id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-start">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <div class="border-b border-outline-variant pb-gutter-md">
+                <h2 class="font-headline text-headline-md text-on-surface">Hero Composition</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Control the opening headline, introduction, and primary photograph on the Homepage.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Eyebrow Location</span>
+                  <input id="hero-eyebrow" type="text" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Photographer Wordmark</span>
+                  <input id="hero-title" type="text" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Hero Introduction</span>
+                <textarea id="hero-intro" rows="3" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none"></textarea>
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Hero Photograph</span>
+                  <select id="hero-photo-select" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                  </select>
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-on-surface">CTA Label</span>
+                  <input id="hero-cta" type="text" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                </label>
+              </div>
+
+              <div class="border-t border-outline-variant pt-gutter-lg mt-gutter-sm flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-headline-sm text-on-surface">Homepage Section Visibility</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <label class="flex items-center justify-between p-gutter-md bg-surface-container-low border border-outline-variant rounded-sm cursor-pointer">
+                    <span class="font-body text-body-md text-on-surface">Featured Photography Grid</span>
+                    <input id="toggle-featured" type="checkbox" class="rounded-sm border-outline text-primary focus:ring-primary">
+                  </label>
+                  <label class="flex items-center justify-between p-gutter-md bg-surface-container-low border border-outline-variant rounded-sm cursor-pointer">
+                    <span class="font-body text-body-md text-on-surface">About Preview</span>
+                    <input id="toggle-about-preview" type="checkbox" class="rounded-sm border-outline text-primary focus:ring-primary">
+                  </label>
+                  <label class="flex items-center justify-between p-gutter-md bg-surface-container-low border border-outline-variant rounded-sm cursor-pointer">
+                    <span class="font-body text-body-md text-on-surface">Recognition Preview</span>
+                    <input id="toggle-recognition-preview" type="checkbox" class="rounded-sm border-outline text-primary focus:ring-primary">
+                  </label>
+                  <label class="flex items-center justify-between p-gutter-md bg-surface-container-low border border-outline-variant rounded-sm cursor-pointer">
+                    <span class="font-body text-body-md text-on-surface">Media &amp; Publications</span>
+                    <input id="toggle-media-preview" type="checkbox" class="rounded-sm border-outline text-primary focus:ring-primary">
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Hero Preview Plate -->
+            <aside class="lg:col-span-5 flex flex-col gap-gutter-md p-gutter-lg bg-surface-container-low border border-outline-variant rounded-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant">Live Hero Preview</span>
+                <a href="index.html" class="font-label text-label-md uppercase tracking-wider text-primary hover:underline">Open Page</a>
+              </div>
+              <div class="overflow-hidden bg-surface rounded-sm border border-outline-variant">
+                <img id="preview-hero-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDp_S7gIPJ2HbDyQfLaSAQ_6oxJkn_njSPrnXM99-RLoynQ7DpdiZnY80zjKMcqGKRDVzVr6WygA2J_O4vXxUiniiC4FCkdKRW-QrFFTA3TWntCe1bDKxGfe8q4rUfNbhs_dXxBn-jFU2sAmRvm5mP5qWNWSdCQ1u_jweMGLcktpzsQcPizmhug8vPZUfQbTurxEV1_Io-ZOrSMus0F5YJz0FyBU7QcnGX4LdiBvG1krg" alt="Hero preview" class="w-full h-auto block">
+              </div>
+              <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+                <span id="preview-hero-eyebrow" class="font-label text-label-md uppercase tracking-widest text-on-surface-variant"></span>
+                <h3 id="preview-hero-title" class="font-display text-headline-lg text-on-surface"></h3>
+                <p id="preview-hero-intro" class="font-body text-body-sm text-on-surface-variant text-pretty"></p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- TAB 2: GALLERY MANAGER -->
+        <section id="panel-gallery" role="tabpanel" aria-labelledby="tab-gallery" tabindex="0" class="hidden">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-gutter-xl pb-gutter-lg border-b border-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface">Gallery Catalog</h2>
+              <p id="admin-gallery-summary" class="font-body text-body-sm text-on-surface-variant tabular-nums">Managing photographs across 11 categories.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <select id="admin-gallery-filter" aria-label="Filter gallery by category" class="bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                <option value="All">All Categories</option>
+              </select>
+              <input id="admin-gallery-search" type="search" placeholder="Search title..." class="bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none">
+            </div>
+          </div>
+
+          <!-- Add New Photograph Form -->
+          <div class="p-gutter-lg bg-surface-container-low border border-outline-variant rounded-sm mb-gutter-xl">
+            <h3 class="font-headline text-headline-sm text-on-surface mb-gutter-md">Add Photograph to Gallery</h3>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+              <label class="md:col-span-5 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Title / Caption</span>
+                <input id="new-photo-title" type="text" placeholder="e.g. Morning Mist on the Buriganga" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+              </label>
+              <label class="md:col-span-3 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Category</span>
+                <select id="new-photo-cat" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none"></select>
+              </label>
+              <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Plate Source</span>
+                <select id="new-photo-src" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                  <option value="../../images/gallery/photo_01.jpg">Plate 01</option>
+                  <option value="../../images/gallery/photo_27.jpg">Plate 27</option>
+                  <option value="../../images/gallery/photo_46.jpg">Plate 46</option>
+                  <option value="../../images/gallery/photo_63.jpg">Plate 63</option>
+                  <option value="../../images/gallery/photo_65.jpg">Plate 65</option>
+                </select>
+              </label>
+              <div class="md:col-span-2">
+                <button id="btn-add-photo" type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm bg-primary text-on-primary font-label text-label-md uppercase tracking-wider rounded-sm hover:bg-on-primary-container transition-colors duration-state-change">
+                  Add Plate
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gallery Rows -->
+          <div id="admin-gallery-list" class="divide-y divide-outline-variant border-t border-b border-outline-variant">
+          </div>
+        </section>
+
+        <!-- TAB 3: ABOUT & BIO -->
+        <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" class="hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <div class="border-b border-outline-variant pb-gutter-md">
+                <h2 class="font-headline text-headline-md text-on-surface">Editorial Biography</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Update the profile headline, pull quote, and long-form biography text.</p>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Profile Headline</span>
+                <input id="about-headline" type="text" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Italic Deck</span>
+                <textarea id="about-deck" rows="2" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none"></textarea>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Pull Quote</span>
+                <textarea id="about-quote" rows="2" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none"></textarea>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Full Biography</span>
+                <textarea id="about-body" rows="8" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none"></textarea>
+              </label>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div class="border-b border-outline-variant pb-gutter-md">
+                <h2 class="font-headline text-headline-md text-on-surface">At a Glance Dossier</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Factual sidebar details shown beside the portrait.</p>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Origin &amp; Base</span>
+                <input id="bio-origin" type="text" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Education</span>
+                <input id="bio-education" type="text" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Profession</span>
+                <input id="bio-profession" type="text" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Memberships</span>
+                <input id="bio-memberships" type="text" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: ACHIEVEMENTS -->
+        <section id="panel-achievements" role="tabpanel" aria-labelledby="tab-achievements" tabindex="0" class="hidden">
+          <div class="p-gutter-lg bg-surface-container-low border border-outline-variant rounded-sm mb-gutter-xl">
+            <h2 class="font-headline text-headline-sm text-on-surface mb-gutter-md">Add Award or Recognition</h2>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+              <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Year</span>
+                <input id="new-award-year" type="text" value="2025" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md tabular-nums text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+              </label>
+              <label class="md:col-span-6 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Award &amp; Organization</span>
+                <input id="new-award-title" type="text" placeholder="e.g. Gold Medal, International Photography Salon" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+              </label>
+              <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Country</span>
+                <input id="new-award-country" type="text" placeholder="USA / UK" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+              </label>
+              <div class="md:col-span-2">
+                <button id="btn-add-award" type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm bg-primary text-on-primary font-label text-label-md uppercase tracking-wider rounded-sm hover:bg-on-primary-container transition-colors duration-state-change">
+                  Add Entry
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between mb-gutter-md">
+            <h3 class="font-headline text-headline-sm text-on-surface">Chronological Awards</h3>
+            <span id="awards-count-label" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant tabular-nums"></span>
+          </div>
+          <div id="admin-awards-list" class="divide-y divide-outline-variant border-t border-b border-outline-variant">
+          </div>
+        </section>
+
+        <!-- TAB 5: MEDIA & PUBLICATIONS -->
+        <section id="panel-media" role="tabpanel" aria-labelledby="tab-media" tabindex="0" class="hidden">
+          <div class="p-gutter-lg bg-surface-container-low border border-outline-variant rounded-sm mb-gutter-xl">
+            <h2 class="font-headline text-headline-sm text-on-surface mb-gutter-md">Add Press Feature or Publication</h2>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+              <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Type</span>
+                <select id="new-media-type" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                  <option value="Print">Print</option>
+                  <option value="Electronic">Electronic</option>
+                  <option value="Publication">Publication</option>
+                </select>
+              </label>
+              <label class="md:col-span-3 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Outlet / Publisher</span>
+                <input id="new-media-outlet" type="text" placeholder="e.g. The Daily Star" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+              </label>
+              <label class="md:col-span-5 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Headline / Title</span>
+                <input id="new-media-title" type="text" placeholder="Article or interview title" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+              </label>
+              <div class="md:col-span-2">
+                <button id="btn-add-media" type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm bg-primary text-on-primary font-label text-label-md uppercase tracking-wider rounded-sm hover:bg-on-primary-container transition-colors duration-state-change">
+                  Add Press
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="admin-media-list" class="divide-y divide-outline-variant border-t border-b border-outline-variant">
+          </div>
+        </section>
+
+        <!-- TAB 6: CONTACT & SITE SETTINGS -->
+        <section id="panel-contact" role="tabpanel" aria-labelledby="tab-contact" tabindex="0" class="hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <div class="border-b border-outline-variant pb-gutter-md">
+                <h2 class="font-headline text-headline-md text-on-surface">Contact Details</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Shared across the Contact page and global website footer.</p>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Studio Address</span>
+                <textarea id="site-address" rows="3" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none"></textarea>
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Telephone &amp; WhatsApp</span>
+                  <input id="site-phone" type="text" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md tabular-nums text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Email Address</span>
+                  <input id="site-email" type="email" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                </label>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <div class="border-b border-outline-variant pb-gutter-md">
+                <h2 class="font-headline text-headline-md text-on-surface">Social Profiles &amp; SEO</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">External profile links and search metadata.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Facebook</span>
+                  <input id="social-facebook" type="url" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Instagram</span>
+                  <input id="social-instagram" type="url" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-on-surface">X (Twitter)</span>
+                  <input id="social-twitter" type="url" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase tracking-wider text-on-surface">1x.com Portfolio</span>
+                  <input id="social-1x" type="url" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase tracking-wider text-on-surface">Site Meta Description</span>
+                <textarea id="site-seo" rows="2" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface focus:border-primary focus:ring-0 focus:outline-none"></textarea>
+              </label>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- JSON Inspector Modal -->
+    <div id="json-modal" role="dialog" aria-modal="true" aria-label="Live configuration JSON" class="hidden fixed inset-0 z-50 bg-viewer-surface text-on-viewer-surface p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="max-w-4xl w-full mx-auto flex items-center justify-between border-b border-outline pb-gutter-md">
+        <div>
+          <h2 class="font-headline text-headline-sm text-on-viewer-surface">Live Site Configuration (JSON)</h2>
+          <p class="font-body text-body-sm text-viewer-muted">Reflects your current edits in real time.</p>
+        </div>
+        <button id="btn-close-json" type="button" aria-label="Close JSON inspector" class="inline-flex items-center justify-center w-10 h-10 border border-outline text-on-viewer-surface rounded-sm hover:border-on-viewer-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="max-w-4xl w-full mx-auto flex-1 min-h-0 overflow-auto border border-outline p-gutter-lg rounded-sm">
+        <pre id="json-output" class="font-body text-body-sm text-on-viewer-surface whitespace-pre-wrap"></pre>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    (function () {
+      const categories = window.PinuStore.CATEGORIES;
+      const defaultState = window.PinuStore.DEFAULT_STATE;
+      let state = window.PinuStore.loadState();
+
+      function saveState(msg) {
+        try {
+          window.PinuStore.saveState(state);
+        } catch (e) {}
+        const status = document.getElementById('save-status');
+        if (status) {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          status.textContent = (msg || 'Published') + ' · ' + hh + ':' + mm;
+        }
+      }
+
+      // Tabs switching
+      const tabs = document.querySelectorAll('#admin-tablist [role="tab"]');
+      const panels = document.querySelectorAll('[role="tabpanel"]');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.getAttribute('aria-controls');
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            t.className = active
+              ? 'pb-gutter-md border-b-2 border-primary text-on-surface font-label text-label-lg uppercase tracking-wider whitespace-nowrap'
+              : 'pb-gutter-md border-b-2 border-transparent text-on-surface-variant font-label text-label-lg uppercase tracking-wider hover:text-on-surface whitespace-nowrap';
+          });
+          panels.forEach((p) => {
+            p.classList.toggle('hidden', p.id !== targetId);
+          });
+        });
+      });
+
+      // Populate Hero tab
+      function syncHeroUI() {
+        document.getElementById('hero-eyebrow').value = state.hero.eyebrow;
+        document.getElementById('hero-title').value = state.hero.title;
+        document.getElementById('hero-intro').value = state.hero.intro;
+        document.getElementById('hero-cta').value = state.hero.cta;
+        document.getElementById('toggle-featured').checked = state.hero.showFeatured;
+        document.getElementById('toggle-about-preview').checked = state.hero.showAbout;
+        document.getElementById('toggle-recognition-preview').checked = state.hero.showRecognition;
+        document.getElementById('toggle-media-preview').checked = state.hero.showMedia;
+
+        const sel = document.getElementById('hero-photo-select');
+        sel.innerHTML = '';
+        state.gallery.forEach((g) => {
+          const opt = document.createElement('option');
+          opt.value = g.src;
+          opt.textContent = g.title + ' (' + g.cat + ')';
+          if (g.src === state.hero.photo) opt.selected = true;
+          sel.appendChild(opt);
+        });
+
+        updateHeroPreview();
+      }
+
+      function updateHeroPreview() {
+        document.getElementById('preview-hero-img').src = state.hero.photo;
+        document.getElementById('preview-hero-eyebrow').textContent = state.hero.eyebrow;
+        document.getElementById('preview-hero-title').textContent = state.hero.title;
+        document.getElementById('preview-hero-intro').textContent = state.hero.intro;
+      }
+
+      ['hero-eyebrow', 'hero-title', 'hero-intro', 'hero-cta', 'hero-photo-select'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          const key = id.replace('hero-', '').replace('-select', '');
+          if (key === 'photo') state.hero.photo = e.target.value;
+          else state.hero[key] = e.target.value;
+          updateHeroPreview();
+        });
+      });
+
+      [
+        ['toggle-featured', 'showFeatured'],
+        ['toggle-about-preview', 'showAbout'],
+        ['toggle-recognition-preview', 'showRecognition'],
+        ['toggle-media-preview', 'showMedia']
+      ].forEach(([id, prop]) => {
+        document.getElementById(id).addEventListener('change', (e) => {
+          state.hero[prop] = e.target.checked;
+        });
+      });
+
+      // Populate Gallery tab
+      const filterSel = document.getElementById('admin-gallery-filter');
+      const newCatSel = document.getElementById('new-photo-cat');
+      categories.forEach((c) => {
+        const o1 = document.createElement('option');
+        o1.value = c;
+        o1.textContent = c;
+        filterSel.appendChild(o1);
+        const o2 = document.createElement('option');
+        o2.value = c;
+        o2.textContent = c;
+        newCatSel.appendChild(o2);
+      });
+
+      function renderGalleryAdmin() {
+        const filter = filterSel.value;
+        const query = document.getElementById('admin-gallery-search').value.trim().toLowerCase();
+        const list = document.getElementById('admin-gallery-list');
+        const rows = state.gallery.filter((item) => {
+          const matchCat = filter === 'All' || item.cat === filter;
+          const matchQ = !query || item.title.toLowerCase().includes(query);
+          return matchCat && matchQ;
+        });
+
+        document.getElementById('admin-gallery-summary').textContent =
+          'Showing ' + rows.length + ' of ' + state.gallery.length + ' plates across 11 categories.';
+
+        list.innerHTML = '';
+        rows.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'py-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center';
+
+          const thumbCol = document.createElement('div');
+          thumbCol.className = 'md:col-span-2 flex items-center gap-gutter-md';
+          thumbCol.innerHTML = `<img src="${item.src}" alt="${item.title}" class="w-20 h-14 object-cover rounded-sm bg-surface-container-low border border-outline-variant shrink-0">`;
+
+          const titleCol = document.createElement('div');
+          titleCol.className = 'md:col-span-5';
+          const titleInput = document.createElement('input');
+          titleInput.type = 'text';
+          titleInput.value = item.title;
+          titleInput.setAttribute('aria-label', 'Photograph title');
+          titleInput.className = 'w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-sm py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-0 focus:outline-none';
+          titleInput.addEventListener('input', (e) => { item.title = e.target.value; });
+          titleCol.appendChild(titleInput);
+
+          const catCol = document.createElement('div');
+          catCol.className = 'md:col-span-3';
+          const catSelect = document.createElement('select');
+          catSelect.setAttribute('aria-label', 'Photograph category');
+          catSelect.className = 'w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-sm py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-0 focus:outline-none';
+          categories.forEach((c) => {
+            const opt = document.createElement('option');
+            opt.value = c;
+            opt.textContent = c;
+            if (c === item.cat) opt.selected = true;
+            catSelect.appendChild(opt);
+          });
+          catSelect.addEventListener('change', (e) => { item.cat = e.target.value; });
+          catCol.appendChild(catSelect);
+
+          const actCol = document.createElement('div');
+          actCol.className = 'md:col-span-2 flex items-center justify-end gap-gutter-md';
+          const visBtn = document.createElement('button');
+          visBtn.type = 'button';
+          visBtn.className = item.visible
+            ? 'font-label text-label-md uppercase tracking-wider text-primary'
+            : 'font-label text-label-md uppercase tracking-wider text-on-surface-variant';
+          visBtn.textContent = item.visible ? 'Published' : 'Hidden';
+          visBtn.addEventListener('click', () => {
+            item.visible = !item.visible;
+            renderGalleryAdmin();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('aria-label', 'Remove photograph');
+          delBtn.className = 'text-on-surface-variant hover:text-error transition-colors duration-state-change';
+          delBtn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>';
+          delBtn.addEventListener('click', () => {
+            state.gallery = state.gallery.filter((g) => g.id !== item.id);
+            renderGalleryAdmin();
+            syncHeroUI();
+          });
+
+          actCol.appendChild(visBtn);
+          actCol.appendChild(delBtn);
+
+          row.appendChild(thumbCol);
+          row.appendChild(titleCol);
+          row.appendChild(catCol);
+          row.appendChild(actCol);
+          list.appendChild(row);
+        });
+      }
+
+      filterSel.addEventListener('change', renderGalleryAdmin);
+      document.getElementById('admin-gallery-search').addEventListener('input', renderGalleryAdmin);
+      document.getElementById('btn-add-photo').addEventListener('click', () => {
+        const titleEl = document.getElementById('new-photo-title');
+        const title = titleEl.value.trim();
+        if (!title) return;
+        state.gallery.unshift({
+          id: Date.now(),
+          title,
+          cat: newCatSel.value,
+          src: document.getElementById('new-photo-src').value,
+          visible: true
+        });
+        titleEl.value = '';
+        renderGalleryAdmin();
+        syncHeroUI();
+        saveState('Plate added');
+      });
+
+      // Populate About tab
+      function syncAboutUI() {
+        document.getElementById('about-headline').value = state.about.headline;
+        document.getElementById('about-deck').value = state.about.deck;
+        document.getElementById('about-quote').value = state.about.quote;
+        document.getElementById('about-body').value = state.about.body;
+        document.getElementById('bio-origin').value = state.about.origin;
+        document.getElementById('bio-education').value = state.about.education;
+        document.getElementById('bio-profession').value = state.about.profession;
+        document.getElementById('bio-memberships').value = state.about.memberships;
+      }
+
+      [
+        ['about-headline', 'headline'],
+        ['about-deck', 'deck'],
+        ['about-quote', 'quote'],
+        ['about-body', 'body'],
+        ['bio-origin', 'origin'],
+        ['bio-education', 'education'],
+        ['bio-profession', 'profession'],
+        ['bio-memberships', 'memberships']
+      ].forEach(([id, prop]) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          state.about[prop] = e.target.value;
+        });
+      });
+
+      // Populate Achievements tab
+      function renderAwardsAdmin() {
+        const list = document.getElementById('admin-awards-list');
+        document.getElementById('awards-count-label').textContent = state.awards.length + ' Entries';
+        list.innerHTML = '';
+        state.awards.forEach((a, idx) => {
+          const row = document.createElement('div');
+          row.className = 'py-gutter-md grid grid-cols-12 gap-gutter-md items-center';
+          row.innerHTML = `
+            <span class="col-span-2 sm:col-span-1 font-label text-label-md tabular-nums text-primary">${a.year}</span>
+            <span class="col-span-7 sm:col-span-8 font-body text-body-md ${a.notable ? 'font-semibold' : ''} text-on-surface">${a.title}</span>
+            <span class="col-span-3 sm:col-span-1 font-label text-label-md uppercase text-on-surface-variant">${a.country}</span>
+          `;
+          const act = document.createElement('div');
+          act.className = 'col-span-12 sm:col-span-2 flex items-center justify-end gap-gutter-md';
+          const starBtn = document.createElement('button');
+          starBtn.type = 'button';
+          starBtn.className = a.notable
+            ? 'font-label text-label-md uppercase tracking-wider text-primary'
+            : 'font-label text-label-md uppercase tracking-wider text-on-surface-variant';
+          starBtn.textContent = a.notable ? 'Featured' : 'Standard';
+          starBtn.addEventListener('click', () => {
+            a.notable = !a.notable;
+            renderAwardsAdmin();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('aria-label', 'Remove award');
+          delBtn.className = 'text-on-surface-variant hover:text-error';
+          delBtn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>';
+          delBtn.addEventListener('click', () => {
+            state.awards.splice(idx, 1);
+            renderAwardsAdmin();
+          });
+
+          act.appendChild(starBtn);
+          act.appendChild(delBtn);
+          row.appendChild(act);
+          list.appendChild(row);
+        });
+      }
+
+      document.getElementById('btn-add-award').addEventListener('click', () => {
+        const year = document.getElementById('new-award-year').value.trim() || '2025';
+        const title = document.getElementById('new-award-title').value.trim();
+        const country = document.getElementById('new-award-country').value.trim() || 'International';
+        if (!title) return;
+        state.awards.unshift({ year, title, country, notable: true });
+        document.getElementById('new-award-title').value = '';
+        renderAwardsAdmin();
+        saveState('Award added');
+      });
+
+      // Populate Media & Publications tab
+      function renderMediaAdmin() {
+        const list = document.getElementById('admin-media-list');
+        list.innerHTML = '';
+        state.media.forEach((m, idx) => {
+          const row = document.createElement('div');
+          row.className = 'py-gutter-md grid grid-cols-12 gap-gutter-md items-center';
+          row.innerHTML = `
+            <span class="col-span-3 sm:col-span-2 font-label text-label-md uppercase tracking-wider text-primary">${m.type}</span>
+            <span class="col-span-9 sm:col-span-3 font-body text-body-sm font-semibold text-on-surface">${m.outlet}</span>
+            <span class="col-span-9 sm:col-span-5 font-body text-body-md text-on-surface">${m.title}</span>
+          `;
+          const act = document.createElement('div');
+          act.className = 'col-span-3 sm:col-span-2 flex items-center justify-end gap-gutter-md';
+          const visBtn = document.createElement('button');
+          visBtn.type = 'button';
+          visBtn.className = m.visible
+            ? 'font-label text-label-md uppercase tracking-wider text-primary'
+            : 'font-label text-label-md uppercase tracking-wider text-on-surface-variant';
+          visBtn.textContent = m.visible ? 'Published' : 'Hidden';
+          visBtn.addEventListener('click', () => {
+            m.visible = !m.visible;
+            renderMediaAdmin();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('aria-label', 'Remove press item');
+          delBtn.className = 'text-on-surface-variant hover:text-error';
+          delBtn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>';
+          delBtn.addEventListener('click', () => {
+            state.media.splice(idx, 1);
+            renderMediaAdmin();
+          });
+
+          act.appendChild(visBtn);
+          act.appendChild(delBtn);
+          row.appendChild(act);
+          list.appendChild(row);
+        });
+      }
+
+      document.getElementById('btn-add-media').addEventListener('click', () => {
+        const type = document.getElementById('new-media-type').value;
+        const outlet = document.getElementById('new-media-outlet').value.trim();
+        const title = document.getElementById('new-media-title').value.trim();
+        if (!outlet || !title) return;
+        state.media.unshift({ type, outlet, title, visible: true });
+        document.getElementById('new-media-outlet').value = '';
+        document.getElementById('new-media-title').value = '';
+        renderMediaAdmin();
+        saveState('Press item added');
+      });
+
+      // Populate Contact & Site tab
+      function syncSiteUI() {
+        document.getElementById('site-address').value = state.site.address;
+        document.getElementById('site-phone').value = state.site.phone;
+        document.getElementById('site-email').value = state.site.email;
+        document.getElementById('social-facebook').value = state.site.facebook;
+        document.getElementById('social-instagram').value = state.site.instagram;
+        document.getElementById('social-twitter').value = state.site.twitter;
+        document.getElementById('social-1x').value = state.site.onex;
+        document.getElementById('site-seo').value = state.site.seo;
+      }
+
+      [
+        ['site-address', 'address'],
+        ['site-phone', 'phone'],
+        ['site-email', 'email'],
+        ['social-facebook', 'facebook'],
+        ['social-instagram', 'instagram'],
+        ['social-twitter', 'twitter'],
+        ['social-1x', 'onex'],
+        ['site-seo', 'seo']
+      ].forEach(([id, prop]) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          state.site[prop] = e.target.value;
+        });
+      });
+
+      // Global actions
+      document.getElementById('btn-save-all').addEventListener('click', () => saveState('Changes published'));
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        state = window.PinuStore.resetState();
+        syncHeroUI();
+        renderGalleryAdmin();
+        syncAboutUI();
+        renderAwardsAdmin();
+        renderMediaAdmin();
+        syncSiteUI();
+        saveState('Reset to defaults');
+      });
+
+      const jsonModal = document.getElementById('json-modal');
+      document.getElementById('btn-view-json').addEventListener('click', () => {
+        document.getElementById('json-output').textContent = JSON.stringify(state, null, 2);
+        jsonModal.classList.remove('hidden');
+      });
+      document.getElementById('btn-close-json').addEventListener('click', () => {
+        jsonModal.classList.add('hidden');
+      });
+      jsonModal.addEventListener('click', (e) => {
+        if (e.target === jsonModal) jsonModal.classList.add('hidden');
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !jsonModal.classList.contains('hidden')) {
+          jsonModal.classList.add('hidden');
+        }
+      });
+
+      // Initial render
+      syncHeroUI();
+      renderGalleryAdmin();
+      syncAboutUI();
+      renderAwardsAdmin();
+      renderMediaAdmin();
+      syncSiteUI();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Pinu Rahman Photography</title>
+  <meta name="description" content="Complete documentary, lifestyle, travel, heritage, and aerial photography archive of Pinu Rahman across 11 thematic series.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/site-animations.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Editorial Header -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="index.html" class="font-display text-headline-sm text-on-surface tracking-tight whitespace-nowrap">
+          Pinu Rahman
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="index.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Home</a>
+          <a href="about.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">About</a>
+          <a href="gallery.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface border-b border-primary pb-0.5 whitespace-nowrap" aria-current="page">Gallery</a>
+          <div class="relative group">
+            <button type="button" class="inline-flex items-center gap-1 font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" aria-haspopup="true">
+              <span>Media</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 min-w-[160px]">
+              <div class="bg-surface border border-outline-variant py-gutter-sm">
+                <a href="media.html#print" class="block px-gutter-md py-gutter-sm font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low">Print</a>
+                <a href="media.html#electronic" class="block px-gutter-md py-gutter-sm font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low">Electronic</a>
+              </div>
+            </div>
+          </div>
+          <a href="achievements.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Achievements</a>
+          <a href="media.html#publications" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Publications</a>
+          <a href="contact.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Contact</a>
+        </nav>
+
+        <button id="mobile-menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center w-11 h-11 border border-outline-variant rounded-sm text-on-surface" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden lg:hidden border-t border-outline-variant bg-surface px-gutter-lg py-gutter-lg max-h-[calc(100vh-5rem)] overflow-y-auto">
+        <div class="flex flex-col gap-1">
+          <a href="index.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Home</a>
+          <a href="about.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">About</a>
+          <a href="gallery.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface py-2.5 border-b border-outline-variant/60" aria-current="page">Gallery</a>
+          <a href="media.html#print" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Media — Print</a>
+          <a href="media.html#electronic" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Media — Electronic</a>
+          <a href="achievements.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Achievements</a>
+          <a href="media.html#publications" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5 border-b border-outline-variant/60">Publications</a>
+          <a href="contact.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface py-2.5">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Gallery Header & Category Filter -->
+      <section class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 pt-gutter-xl pb-gutter-lg lg:pt-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant">Archive · 11 Series</span>
+            <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface">
+              Photography Gallery
+            </h1>
+          </div>
+          <p id="gallery-count" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant tabular-nums">
+            Showing 73 Photographs
+          </p>
+        </div>
+
+        <!-- Category Tabs (Horizontally scrollable on mobile, clean wrap on desktop) -->
+        <div class="-mx-gutter-lg px-gutter-lg md:mx-0 md:px-0 overflow-x-auto no-scrollbar border-b border-outline-variant">
+          <div id="category-tablist" role="tablist" aria-label="Photography categories" class="flex flex-nowrap lg:flex-wrap items-center gap-x-gutter-lg lg:gap-x-gutter-xl gap-y-gutter-sm min-w-max lg:min-w-0">
+            <!-- Populated cleanly via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Photography-First Masonry Grid (Preserves Original Aspect Ratios) -->
+      <section class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 pt-gutter-lg pb-section lg:pb-section-lg">
+        <div id="gallery-grid" class="columns-1 md:columns-2 lg:columns-3 gap-gutter-xl space-y-gutter-xl">
+          <!-- Populated dynamically from PinuStore -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Full-Screen Dark Lightbox Viewer -->
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Full-screen photograph viewer" class="hidden fixed inset-0 z-50 bg-viewer-surface text-on-viewer-surface flex flex-col justify-between p-gutter-lg md:p-gutter-xl">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <span id="lightbox-counter" class="font-label text-label-md uppercase tracking-widest text-viewer-muted tabular-nums shrink-0">01 / 73</span>
+          <span id="lightbox-category" class="font-label text-label-md uppercase tracking-widest text-viewer-muted truncate">Childhood</span>
+        </div>
+        <button id="lightbox-close" type="button" aria-label="Close photograph viewer" class="inline-flex items-center justify-center w-11 h-11 border border-outline text-on-viewer-surface rounded-sm hover:border-on-viewer-surface transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div data-lightbox-backdrop class="flex-1 flex items-center justify-center relative my-gutter-md min-h-0">
+        <button id="lightbox-prev" type="button" aria-label="Previous photograph" class="hidden sm:inline-flex items-center justify-center w-11 h-11 border border-outline text-on-viewer-surface rounded-sm hover:border-on-viewer-surface transition-colors duration-state-change mr-gutter-lg shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <div class="max-h-[75vh] max-w-5xl flex items-center justify-center overflow-hidden">
+          <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto max-w-full object-contain select-none">
+        </div>
+
+        <button id="lightbox-next" type="button" aria-label="Next photograph" class="hidden sm:inline-flex items-center justify-center w-11 h-11 border border-outline text-on-viewer-surface rounded-sm hover:border-on-viewer-surface transition-colors duration-state-change ml-gutter-lg shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border-t border-outline pt-gutter-md">
+        <h2 id="lightbox-title" class="font-headline text-headline-sm text-on-viewer-surface truncate">Photograph Title</h2>
+        <div class="flex items-center justify-between sm:hidden gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="lightbox-prev-mobile" type="button" class="min-h-[44px] px-gutter-md py-gutter-sm border border-outline text-on-viewer-surface font-label text-label-md uppercase tracking-wider rounded-sm">Previous</button>
+            <button id="lightbox-next-mobile" type="button" class="min-h-[44px] px-gutter-md py-gutter-sm border border-outline text-on-viewer-surface font-label text-label-md uppercase tracking-wider rounded-sm">Next</button>
+          </div>
+          <span class="font-label text-label-sm text-viewer-muted">Swipe</span>
+        </div>
+        <span class="hidden sm:inline font-label text-label-md text-viewer-muted">Use ← / → keys to navigate, Esc to close</span>
+      </div>
+    </div>
+
+    <!-- Shared Editorial Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-12 lg:px-16 py-section">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-12 border-b border-outline-variant">
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <a href="index.html" class="font-display text-headline-md text-on-surface">Pinu Rahman</a>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-xs">
+              Documentary, lifestyle, and travel photographer based in Dhaka, Bangladesh.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant mb-gutter-xs">Navigation</span>
+            <a href="index.html" class="font-body text-body-sm text-on-surface hover:text-primary">Home</a>
+            <a href="about.html" class="font-body text-body-sm text-on-surface hover:text-primary">About</a>
+            <a href="gallery.html" class="font-body text-body-sm text-on-surface hover:text-primary">Gallery</a>
+            <a href="achievements.html" class="font-body text-body-sm text-on-surface hover:text-primary">Achievements</a>
+            <a href="media.html" class="font-body text-body-sm text-on-surface hover:text-primary">Media &amp; Publications</a>
+            <a href="contact.html" class="font-body text-body-sm text-on-surface hover:text-primary">Contact</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant mb-gutter-xs">Contact</span>
+            <p data-site-address class="font-body text-body-sm text-on-surface">
+              Flat # 8/A (Dokhinayon), House #9 (Mrittika), Garden Street, Ring Road, Shamoli, Dhaka 1207, Bangladesh
+            </p>
+            <a data-site-phone href="tel:+8801307458271" class="font-body text-body-sm text-on-surface hover:text-primary tabular-nums">+880 1307 458271</a>
+            <a data-site-email href="mailto:pinurahman@gmail.com" class="font-body text-body-sm text-on-surface hover:text-primary">pinurahman@gmail.com</a>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface-variant mb-gutter-xs">Follow</span>
+            <a data-site-social="facebook" href="https://www.facebook.com/pinu.rahman" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">Facebook</a>
+            <a data-site-social="instagram" href="https://www.instagram.com/pinu_rahman_71/" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">Instagram</a>
+            <a data-site-social="twitter" href="https://twitter.com/PinuRahman71" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">X (Twitter)</a>
+            <a href="https://bd.linkedin.com/in/pinu-rahman-4a6012182" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">LinkedIn</a>
+            <a data-site-social="onex" href="https://1x.com/pinu71" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface hover:text-primary">1x.com</a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-on-surface-variant">© Pinu Rahman. All rights reserved.</p>
+          <div class="flex items-center gap-gutter-lg">
+            <a href="admin.html" class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-state-change">Studio Admin</a>
+            <span class="font-body text-body-sm text-on-surface-variant">pinurahman.com</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const state = window.PinuStore.loadState();
+      const photos = (state.gallery || []).filter((p) => p.visible !== false);
+      const categories = ['All'].concat(window.PinuStore.CATEGORIES);
+
+      // Check URL ?cat= parameter
+      const params = new URLSearchParams(window.location.search);
+      const initialCat = params.get('cat');
+      let activeCat = (initialCat && categories.includes(initialCat)) ? initialCat : 'All';
+      let filtered = activeCat === 'All' ? photos.slice() : photos.filter((p) => p.cat === activeCat);
+
+      const tablist = document.getElementById('category-tablist');
+      const grid = document.getElementById('gallery-grid');
+      const countEl = document.getElementById('gallery-count');
+
+      function renderTabs() {
+        tablist.innerHTML = '';
+        categories.forEach((cat) => {
+          const isSelected = cat === activeCat;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('role', 'tab');
+          b.setAttribute('aria-selected', String(isSelected));
+          b.className = isSelected
+            ? 'pb-gutter-md pt-2 border-b-2 border-primary text-on-surface font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change whitespace-nowrap'
+            : 'pb-gutter-md pt-2 border-b-2 border-transparent text-on-surface-variant font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change hover:text-on-surface whitespace-nowrap';
+          b.textContent = cat;
+          b.addEventListener('click', () => {
+            activeCat = cat;
+            filtered = cat === 'All' ? photos.slice() : photos.filter((p) => p.cat === cat);
+            const url = new URL(window.location.href);
+            if (cat === 'All') url.searchParams.delete('cat');
+            else url.searchParams.set('cat', cat);
+            window.history.replaceState({}, '', url.toString());
+            renderTabs();
+            renderGrid();
+          });
+          tablist.appendChild(b);
+        });
+      }
+
+      function renderGrid() {
+        countEl.textContent = 'Showing ' + filtered.length + (filtered.length === 1 ? ' Photograph' : ' Photographs');
+        grid.innerHTML = '';
+        if (!filtered.length) {
+          grid.innerHTML = '<p class="font-body text-body-md text-on-surface-variant py-section">No photographs currently published in this series.</p>';
+          return;
+        }
+        filtered.forEach((item, idx) => {
+          const fig = document.createElement('figure');
+          fig.className = 'break-inside-avoid flex flex-col gap-gutter-sm mb-gutter-xl';
+
+          const btnWrap = document.createElement('button');
+          btnWrap.type = 'button';
+          btnWrap.className = 'block w-full text-left overflow-hidden bg-surface-container-low rounded-sm group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+          btnWrap.setAttribute('aria-label', 'Open ' + item.title);
+          btnWrap.addEventListener('click', () => {
+            if (window.PinuUI && window.PinuUI.lightbox) {
+              window.PinuUI.lightbox.open(filtered, idx);
+            }
+          });
+
+          const img = document.createElement('img');
+          img.src = item.src;
+          img.alt = item.title;
+          if (idx > 5) img.loading = 'lazy';
+          img.className = 'w-full h-auto block transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.015]';
+
+          btnWrap.appendChild(img);
+
+          const cap = document.createElement('figcaption');
+          cap.className = 'flex items-baseline justify-between gap-gutter-md pt-gutter-xs';
+
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'font-body text-body-md text-on-surface';
+          titleSpan.textContent = item.title;
+
+          const catSpan = document.createElement('span');
+          catSpan.className = 'font-label text-label-md uppercase tracking-wider text-on-surface-variant shrink-0';
+          catSpan.textContent = item.cat;
+
+          cap.appendChild(titleSpan);
+          cap.appendChild(catSpan);
+
+          fig.appendChild(btnWrap);
+          fig.appendChild(cap);
+          grid.appendChild(fig);
+        });
+      }
+
+      renderTabs();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>
